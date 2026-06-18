@@ -12,6 +12,7 @@
 </head>
 <body class="scroll-locked">
 
+    <!-- Mandatory Language Selection Overlay -->
     <div id="lang-overlay">
         <div class="lang-panel">
             <h2>SELECT LANGUAGE / ВЫБЕРИТЕ ЯЗЫК</h2>
@@ -23,23 +24,29 @@
     </div>
 
     <div class="space-container">
-        <div class="stars"></div>
+        <div class="stars1"></div>
         <div class="stars2"></div>
+        <div class="stars3"></div>
         <div class="planet planet-primary"></div>
         <div class="planet planet-secondary"></div>
     </div>
 
     <nav class="navbar">
         <div class="logo">FlareSpace</div>
-        <button class="theme-switch" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle Theme">
-            <i class="fa-solid fa-moon"></i>
-        </button>
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="openSettings()" id="settings-btn" aria-label="Settings">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+            <button class="theme-switch nav-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
     </nav>
 
     <header class="hero" id="hero-section">
         <div class="hero-content" id="hero-text">
             <h1 class="beautiful-font">FlareSpace</h1>
-            <p class="subtitle" data-key="hero-subtitle">Many convenient and useful tools.</p>
+            <p class="subtitle" data-key="hero-subtitle">FlareSpace - Various stars of space, similar to various FlareSpace projects</p>
         </div>
         <div class="scroll-indicator" id="scroll-hint">
             <span data-key="scroll-text">Scroll Down</span>
@@ -50,25 +57,27 @@
     <main class="main-content" id="projects-section">
         <div class="projects-list">
             
+            <!-- FlareVpn Card -->
             <section class="project-card">
                 <div class="card-body">
                     <h3><i class="fa-solid fa-shield-halved card-icon-vpn"></i> FlareVpn</h3>
                     <p data-key="vpn-desc">A highly secure, fast, and completely anonymous premium VPN service designed to keep your connection protected and digital footprints clean.</p>
                 </div>
                 <div class="card-links">
-                    <a href="https://github.com" target="_blank" class="btn btn-git">
+                    <a href="https://github.com/FlareSpace" target="_blank" class="btn btn-git">
                         <i class="fa-brands fa-github"></i> <span>Repository</span>
                     </a>
-                    <a href="https://t.me" target="_blank" class="btn btn-tg">
-                        <i class="fa-brands fa-telegram"></i> <span>Telegram Channel</span>
+                    <a href="https://t.me/FlareApp" target="_blank" class="btn btn-tg">
+                        <i class="fa-brands fa-telegram"></i> <span>@FlareApp</span>
                     </a>
                 </div>
             </section>
 
+            <!-- FlareFind Card -->
             <section class="project-card">
                 <div class="card-body">
                     <h3><i class="fa-solid fa-magnifying-glass card-icon-find"></i> FlareFind</h3>
-                    <p data-key="find-desc">FlareFind is a search engine for beautiful telegram usernames.</p>
+                    <p data-key="find-desc">A search bot that searches for a beautiful username in telegram</p>
                 </div>
                 <div class="card-links">
                     <a href="https://t.me/FlareFind" target="_blank" class="btn btn-tg">
@@ -83,24 +92,47 @@
         </div>
     </main>
 
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden" onclick="closeSettings()">
+        <div class="settings-panel" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 data-key="settings-title">Settings</h2>
+                <button class="close-btn" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <span data-key="lang-setting">Language</span>
+                    <div class="mini-lang-btns">
+                        <button onclick="selectLanguage('en')">EN</button>
+                        <button onclick="selectLanguage('ru')">RU</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // Словарь локализации (EN / RU)
+        // Localization Dictionary
         const translations = {
             en: {
-                "hero-subtitle": "Many convenient and useful tools.",
+                "hero-subtitle": "FlareSpace - Various stars of space, similar to various FlareSpace projects",
                 "scroll-text": "Scroll Down",
                 "vpn-desc": "A highly secure, fast, and completely anonymous premium VPN service designed to keep your connection protected and digital footprints clean.",
-                "find-desc": "FlareFind is a search engine for beautiful telegram usernames."
+                "find-desc": "A search bot that searches for a beautiful username in telegram",
+                "settings-title": "Settings",
+                "lang-setting": "Language"
             },
             ru: {
-                "hero-subtitle": "Множество удобных и полезных инструментов.",
+                "hero-subtitle": "FlareSpace — различные звезды космоса, подобные различным проектам FlareSpace",
                 "scroll-text": "Листайте вниз",
                 "vpn-desc": "Высокоскоростной, безопасный и абсолютно анонимный VPN-сервис премиум-класса, созданный для надежной защиты вашего соединения.",
-                "find-desc": "FlareFind — это поисковая система для красивых юзернеймов в Telegram."
+                "find-desc": "Поисковый бот, который ищет красивое имя пользователя в Telegram",
+                "settings-title": "Настройки",
+                "lang-setting": "Язык"
             }
         };
 
-        // Логика выбора языка
+        // Language Selection Logic
         function selectLanguage(lang) {
             document.querySelectorAll('[data-key]').forEach(element => {
                 const key = element.getAttribute('data-key');
@@ -109,11 +141,23 @@
                 }
             });
             const overlay = document.getElementById('lang-overlay');
-            overlay.classList.add('hidden');
+            if (overlay) {
+                overlay.classList.add('hidden');
+            }
             document.body.classList.remove('scroll-locked');
+            closeSettings();
         }
 
-        // Переключение тем оформления (Темная / Светлая)
+        // Modal Controls
+        function openSettings() {
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        // Theme Toggle (Dark / Light)
         function toggleTheme() {
             const body = document.body;
             const icon = document.getElementById('theme-btn').querySelector('i');
@@ -126,7 +170,7 @@
             }
         }
 
-        // Динамический скролл: исчезновение текста и проявление карточек
+        // Scroll Animations: Disappearing text and revealing panels
         window.addEventListener('scroll', () => {
             const scrollPos = window.scrollY;
             const vh = window.innerHeight;
@@ -135,15 +179,19 @@
             const scrollHint = document.getElementById('scroll-hint');
             const projectsSection = document.getElementById('projects-section');
 
-            // Рассчитываем прозрачность для контента Hero
-            let fadeProgress = 1 - (scrollPos / (vh * 0.45));
+            // Calculate fade progress (1 to 0 over 50% of viewport height)
+            let fadeProgress = 1 - (scrollPos / (vh * 0.5));
             fadeProgress = Math.max(0, Math.min(1, fadeProgress));
 
-            heroText.style.opacity = fadeProgress;
-            heroText.style.transform = `translateY(${scrollPos * 0.4}px)`; // Эффект параллакса
-            scrollHint.style.opacity = fadeProgress;
+            if (heroText) {
+                heroText.style.opacity = fadeProgress;
+                heroText.style.transform = `translateY(${scrollPos * 0.4}px)`;
+            }
+            if (scrollHint) {
+                scrollHint.style.opacity = fadeProgress;
+            }
 
-            // Появление панелей с проектами при достижении порога скролла
+            // Reveal projects section on scroll threshold
             if (scrollPos > vh * 0.2) {
                 projectsSection.classList.add('visible');
             } else {
