@@ -23,23 +23,27 @@
     </div>
 
     <div class="space-container">
-        <div class="stars"></div>
+        <div class="stars1"></div>
         <div class="stars2"></div>
+        <div class="stars3"></div>
         <div class="planet planet-primary"></div>
         <div class="planet planet-secondary"></div>
     </div>
 
     <nav class="navbar">
         <div class="logo">FlareSpace</div>
-        <button class="theme-switch" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle Theme">
-            <i class="fa-solid fa-moon"></i>
-        </button>
+        <div class="nav-controls">
+            <button class="nav-btn" data-key="nav-settings">Settings</button>
+            <button class="theme-switch" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
     </nav>
 
     <header class="hero" id="hero-section">
         <div class="hero-content" id="hero-text">
             <h1 class="beautiful-font">FlareSpace</h1>
-            <p class="subtitle" data-key="hero-subtitle">Many convenient and useful tools.</p>
+            <p class="subtitle" data-key="hero-subtitle">FlareSpace - Various stars of space, similar to various FlareSpace projects.</p>
         </div>
         <div class="scroll-indicator" id="scroll-hint">
             <span data-key="scroll-text">Scroll Down</span>
@@ -50,7 +54,7 @@
     <main class="main-content" id="projects-section">
         <div class="projects-list">
             
-            <section class="project-card">
+            <section class="project-card reveal">
                 <div class="card-body">
                     <h3><i class="fa-solid fa-shield-halved card-icon-vpn"></i> FlareVpn</h3>
                     <p data-key="vpn-desc">A highly secure, fast, and completely anonymous premium VPN service designed to keep your connection protected and digital footprints clean.</p>
@@ -59,16 +63,16 @@
                     <a href="https://github.com" target="_blank" class="btn btn-git">
                         <i class="fa-brands fa-github"></i> <span>Repository</span>
                     </a>
-                    <a href="https://t.me" target="_blank" class="btn btn-tg">
-                        <i class="fa-brands fa-telegram"></i> <span>Telegram Channel</span>
+                    <a href="https://t.me/FlareApp" target="_blank" class="btn btn-tg">
+                        <i class="fa-brands fa-telegram"></i> <span>FlareApp</span>
                     </a>
                 </div>
             </section>
 
-            <section class="project-card">
+            <section class="project-card reveal">
                 <div class="card-body">
                     <h3><i class="fa-solid fa-magnifying-glass card-icon-find"></i> FlareFind</h3>
-                    <p data-key="find-desc">FlareFind is a search engine for beautiful telegram usernames.</p>
+                    <p data-key="find-desc">FlareFind is a search bot that searches for a beautiful username in telegram.</p>
                 </div>
                 <div class="card-links">
                     <a href="https://t.me/FlareFind" target="_blank" class="btn btn-tg">
@@ -87,16 +91,18 @@
         // Словарь локализации (EN / RU)
         const translations = {
             en: {
-                "hero-subtitle": "Many convenient and useful tools.",
+                "nav-settings": "Settings",
+                "hero-subtitle": "FlareSpace - Various stars of space, similar to various FlareSpace projects.",
                 "scroll-text": "Scroll Down",
                 "vpn-desc": "A highly secure, fast, and completely anonymous premium VPN service designed to keep your connection protected and digital footprints clean.",
-                "find-desc": "FlareFind is a search engine for beautiful telegram usernames."
+                "find-desc": "FlareFind is a search bot that searches for a beautiful username in telegram."
             },
             ru: {
-                "hero-subtitle": "Множество удобных и полезных инструментов.",
+                "nav-settings": "Настройки",
+                "hero-subtitle": "FlareSpace - разные звезды космоса, подобные разным проектам FlareSpace.",
                 "scroll-text": "Листайте вниз",
                 "vpn-desc": "Высокоскоростной, безопасный и абсолютно анонимный VPN-сервис премиум-класса, созданный для надежной защиты вашего соединения.",
-                "find-desc": "FlareFind — это поисковая система для красивых юзернеймов в Telegram."
+                "find-desc": "FlareFind — это поисковый бот для поиска красивого юзернейма в телеграм."
             }
         };
 
@@ -111,6 +117,9 @@
             const overlay = document.getElementById('lang-overlay');
             overlay.classList.add('hidden');
             document.body.classList.remove('scroll-locked');
+
+            // Initialize reveal observer after language selection
+            initRevealObserver();
         }
 
         // Переключение тем оформления (Темная / Светлая)
@@ -126,14 +135,13 @@
             }
         }
 
-        // Динамический скролл: исчезновение текста и проявление карточек
+        // Динамический скролл: исчезновение текста
         window.addEventListener('scroll', () => {
             const scrollPos = window.scrollY;
             const vh = window.innerHeight;
             
             const heroText = document.getElementById('hero-text');
             const scrollHint = document.getElementById('scroll-hint');
-            const projectsSection = document.getElementById('projects-section');
 
             // Рассчитываем прозрачность для контента Hero
             let fadeProgress = 1 - (scrollPos / (vh * 0.45));
@@ -142,14 +150,24 @@
             heroText.style.opacity = fadeProgress;
             heroText.style.transform = `translateY(${scrollPos * 0.4}px)`; // Эффект параллакса
             scrollHint.style.opacity = fadeProgress;
-
-            // Появление панелей с проектами при достижении порога скролла
-            if (scrollPos > vh * 0.2) {
-                projectsSection.classList.add('visible');
-            } else {
-                projectsSection.classList.remove('visible');
-            }
         });
+
+        // Intersection Observer для плавного появления карточек
+        function initRevealObserver() {
+            const observerOptions = {
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
     </script>
 </body>
 </html>
