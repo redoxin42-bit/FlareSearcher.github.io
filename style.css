@@ -6,12 +6,12 @@
     --text-primary: #ffffff;
     --text-muted: rgba(255, 255, 255, 0.7);
     
-    /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
+    /* Эффект Liquidglass (Dark Mode) */
+    --glass-bg: rgba(15, 20, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(35px);
     --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+                    inset 0 1px 2px rgba(255, 255, 255, 0.2);
     
     --accent-color: #6366f1;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
@@ -67,7 +67,7 @@ body.scroll-locked {
 #lang-overlay {
     position: fixed;
     inset: 0;
-    background: #020206;
+    background: radial-gradient(circle at center, #0a0c20 0%, #020206 100%);
     z-index: 1000;
     display: flex;
     justify-content: center;
@@ -81,13 +81,13 @@ body.scroll-locked {
 }
 
 .lang-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
     padding: 3.5rem;
     border-radius: 28px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
     text-align: center;
     max-width: 90%;
     width: 500px;
@@ -138,19 +138,73 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
-    width: 2px;
-    height: 2px;
-    background: transparent;
-    box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
-                34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
-                42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 }
 
-@keyframes pulseStars {
-    0% { opacity: 0.3; }
-    100% { opacity: 0.9; }
+.stars1::after, .stars2::after, .stars3::after {
+    content: "";
+    position: absolute;
+    top: 100vh;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inherit;
+}
+
+.stars1 {
+    width: 1px;
+    height: 1px;
+    box-shadow: 62vw 73vh var(--star-color), 43vw 15vh var(--star-color), 18vw 100vh var(--star-color), 27vw 76vh var(--star-color), 3vw 2vh var(--star-color), 77vw 66vh var(--star-color), 88vw 53vh var(--star-color), 25vw 53vh var(--star-color), 81vw 29vh var(--star-color), 83vw 3vh var(--star-color), 37vw 81vh var(--star-color), 96vw 6vh var(--star-color), 46vw 16vh var(--star-color), 94vw 12vh var(--star-color), 77vw 54vh var(--star-color), 89vw 46vh var(--star-color), 10vw 20vh var(--star-color), 54vw 24vh var(--star-color), 98vw 49vh var(--star-color), 93vw 62vh var(--star-color), 58vw 47vh var(--star-color), 82vw 43vh var(--star-color), 81vw 20vh var(--star-color), 29vw 44vh var(--star-color), 73vw 89vh var(--star-color), 14vw 1vh var(--star-color), 38vw 96vh var(--star-color), 93vw 35vh var(--star-color), 95vw 95vh var(--star-color), 60vw 53vh var(--star-color), 13vw 70vh var(--star-color), 14vw 28vh var(--star-color), 98vw 68vh var(--star-color), 38vw 95vh var(--star-color), 1vw 46vh var(--star-color), 81vw 79vh var(--star-color), 64vw 65vh var(--star-color), 25vw 89vh var(--star-color), 88vw 59vh var(--star-color), 100vw 63vh var(--star-color), 39vw 83vh var(--star-color), 100vw 17vh var(--star-color), 14vw 18vh var(--star-color), 65vw 27vh var(--star-color), 5vw 28vh var(--star-color), 43vw 99vh var(--star-color), 10vw 64vh var(--star-color), 51vw 14vh var(--star-color), 75vw 18vh var(--star-color), 95vw 14vh var(--star-color), 2vw 12vh var(--star-color), 13vw 2vh var(--star-color), 58vw 94vh var(--star-color), 46vw 4vh var(--star-color), 30vw 53vh var(--star-color), 92vw 24vh var(--star-color), 67vw 38vh var(--star-color), 28vw 72vh var(--star-color), 72vw 70vh var(--star-color), 20vw 86vh var(--star-color), 37vw 34vh var(--star-color), 33vw 36vh var(--star-color), 64vw 48vh var(--star-color), 96vw 56vh var(--star-color), 63vw 16vh var(--star-color), 24vw 74vh var(--star-color), 3vw 46vh var(--star-color), 5vw 5vh var(--star-color), 20vw 89vh var(--star-color), 49vw 73vh var(--star-color), 28vw 70vh var(--star-color), 11vw 54vh var(--star-color), 23vw 37vh var(--star-color), 61vw 94vh var(--star-color), 9vw 38vh var(--star-color), 18vw 78vh var(--star-color), 19vw 19vh var(--star-color), 79vw 53vh var(--star-color), 58vw 90vh var(--star-color), 85vw 90vh var(--star-color), 40vw 2vh var(--star-color), 8vw 47vh var(--star-color), 14vw 9vh var(--star-color), 66vw 85vh var(--star-color), 88vw 50vh var(--star-color), 37vw 7vh var(--star-color), 28vw 16vh var(--star-color), 11vw 3vh var(--star-color), 14vw 6vh var(--star-color), 24vw 73vh var(--star-color), 90vw 91vh var(--star-color), 18vw 44vh var(--star-color), 48vw 21vh var(--star-color), 32vw 40vh var(--star-color), 28vw 8vh var(--star-color), 57vw 3vh var(--star-color), 82vw 24vh var(--star-color), 64vw 37vh var(--star-color), 99vw 45vh var(--star-color), 41vw 75vh var(--star-color), 73vw 70vh var(--star-color), 29vw 45vh var(--star-color), 5vw 72vh var(--star-color), 16vw 6vh var(--star-color), 65vw 21vh var(--star-color), 60vw 22vh var(--star-color), 55vw 31vh var(--star-color), 17vw 68vh var(--star-color), 6vw 14vh var(--star-color), 71vw 86vh var(--star-color), 59vw 48vh var(--star-color), 26vw 83vh var(--star-color), 18vw 11vh var(--star-color), 67vw 70vh var(--star-color), 54vw 94vh var(--star-color), 93vw 59vh var(--star-color), 75vw 51vh var(--star-color), 32vw 59vh var(--star-color), 31vw 29vh var(--star-color), 28vw 46vh var(--star-color), 93vw 35vh var(--star-color), 84vw 68vh var(--star-color), 11vw 36vh var(--star-color), 43vw 21vh var(--star-color), 31vw 44vh var(--star-color), 78vw 53vh var(--star-color), 29vw 30vh var(--star-color), 67vw 47vh var(--star-color), 12vw 71vh var(--star-color), 85vw 56vh var(--star-color), 16vw 87vh var(--star-color), 52vw 3vh var(--star-color), 69vw 10vh var(--star-color), 66vw 37vh var(--star-color), 74vw 0vh var(--star-color), 33vw 94vh var(--star-color), 62vw 98vh var(--star-color), 83vw 92vh var(--star-color), 21vw 46vh var(--star-color), 58vw 49vh var(--star-color), 77vw 6vh var(--star-color), 61vw 97vh var(--star-color), 92vw 7vh var(--star-color), 91vw 30vh var(--star-color), 52vw 78vh var(--star-color), 38vw 58vh var(--star-color), 66vw 56vh var(--star-color), 15vw 41vh var(--star-color), 51vw 4vh var(--star-color), 17vw 25vh var(--star-color), 79vw 70vh var(--star-color), 74vw 93vh var(--star-color), 70vw 19vh var(--star-color), 3vw 64vh var(--star-color), 52vw 19vh var(--star-color), 61vw 4vh var(--star-color), 85vw 82vh var(--star-color), 83vw 62vh var(--star-color), 77vw 36vh var(--star-color), 18vw 60vh var(--star-color), 89vw 34vh var(--star-color), 98vw 51vh var(--star-color), 34vw 10vh var(--star-color), 29vw 84vh var(--star-color), 67vw 21vh var(--star-color), 11vw 4vh var(--star-color), 27vw 24vh var(--star-color), 70vw 67vh var(--star-color), 33vw 82vh var(--star-color), 96vw 65vh var(--star-color), 43vw 55vh var(--star-color), 32vw 83vh var(--star-color), 9vw 39vh var(--star-color), 44vw 66vh var(--star-color), 84vw 12vh var(--star-color), 45vw 88vh var(--star-color), 31vw 46vh var(--star-color), 45vw 7vh var(--star-color), 16vw 13vh var(--star-color), 60vw 43vh var(--star-color), 92vw 28vh var(--star-color), 35vw 85vh var(--star-color), 24vw 86vh var(--star-color), 84vw 99vh var(--star-color), 99vw 31vh var(--star-color), 93vw 97vh var(--star-color), 52vw 47vh var(--star-color), 57vw 18vh var(--star-color), 35vw 56vh var(--star-color), 94vw 57vh var(--star-color), 8vw 88vh var(--star-color), 35vw 10vh var(--star-color), 52vw 49vh var(--star-color);
+    animation: twinkle1 4s ease-in-out infinite, moveStars1 150s linear infinite;
+}
+
+.stars2 {
+    width: 2px;
+    height: 2px;
+    box-shadow: 76vw 99vh var(--star-color), 67vw 57vh var(--star-color), 23vw 97vh var(--star-color), 20vw 47vh var(--star-color), 39vw 89vh var(--star-color), 82vw 84vh var(--star-color), 78vw 67vh var(--star-color), 22vw 78vh var(--star-color), 71vw 76vh var(--star-color), 69vw 42vh var(--star-color), 2vw 83vh var(--star-color), 48vw 59vh var(--star-color), 78vw 19vh var(--star-color), 92vw 21vh var(--star-color), 41vw 82vh var(--star-color), 22vw 51vh var(--star-color), 54vw 24vh var(--star-color), 14vw 36vh var(--star-color), 40vw 6vh var(--star-color), 11vw 52vh var(--star-color), 77vw 66vh var(--star-color), 19vw 67vh var(--star-color), 51vw 84vh var(--star-color), 40vw 1vh var(--star-color), 49vw 92vh var(--star-color), 25vw 62vh var(--star-color), 20vw 76vh var(--star-color), 94vw 68vh var(--star-color), 63vw 60vh var(--star-color), 82vw 100vh var(--star-color), 0vw 54vh var(--star-color), 4vw 73vh var(--star-color), 42vw 96vh var(--star-color), 52vw 66vh var(--star-color), 84vw 52vh var(--star-color), 60vw 47vh var(--star-color), 29vw 52vh var(--star-color), 18vw 35vh var(--star-color), 19vw 49vh var(--star-color), 82vw 32vh var(--star-color), 26vw 97vh var(--star-color), 22vw 31vh var(--star-color), 94vw 16vh var(--star-color), 80vw 9vh var(--star-color), 99vw 8vh var(--star-color), 93vw 42vh var(--star-color), 65vw 51vh var(--star-color), 4vw 11vh var(--star-color), 89vw 49vh var(--star-color), 53vw 59vh var(--star-color), 56vw 70vh var(--star-color), 84vw 17vh var(--star-color), 13vw 93vh var(--star-color), 99vw 80vh var(--star-color), 83vw 14vh var(--star-color), 98vw 41vh var(--star-color), 27vw 43vh var(--star-color), 98vw 4vh var(--star-color), 32vw 93vh var(--star-color), 3vw 17vh var(--star-color), 69vw 18vh var(--star-color), 84vw 17vh var(--star-color), 74vw 90vh var(--star-color), 48vw 23vh var(--star-color), 4vw 98vh var(--star-color), 11vw 66vh var(--star-color), 60vw 57vh var(--star-color), 88vw 13vh var(--star-color), 68vw 43vh var(--star-color), 59vw 59vh var(--star-color), 95vw 77vh var(--star-color), 39vw 23vh var(--star-color), 73vw 84vh var(--star-color), 14vw 6vh var(--star-color), 61vw 31vh var(--star-color), 70vw 96vh var(--star-color), 42vw 39vh var(--star-color), 8vw 28vh var(--star-color), 69vw 54vh var(--star-color), 35vw 65vh var(--star-color), 32vw 42vh var(--star-color), 66vw 80vh var(--star-color), 100vw 44vh var(--star-color), 23vw 0vh var(--star-color), 4vw 26vh var(--star-color), 97vw 75vh var(--star-color), 31vw 74vh var(--star-color), 34vw 44vh var(--star-color), 92vw 45vh var(--star-color), 88vw 71vh var(--star-color), 34vw 59vh var(--star-color), 40vw 50vh var(--star-color), 67vw 53vh var(--star-color), 87vw 68vh var(--star-color), 47vw 30vh var(--star-color), 90vw 30vh var(--star-color), 30vw 98vh var(--star-color), 30vw 69vh var(--star-color), 78vw 67vh var(--star-color), 74vw 34vh var(--star-color);
+    animation: twinkle2 6s ease-in-out infinite, moveStars2 100s linear infinite;
+}
+
+.stars3 {
+    width: 3px;
+    height: 3px;
+    box-shadow: 75vw 32vh var(--star-color), 18vw 72vh var(--star-color), 14vw 8vh var(--star-color), 53vw 55vh var(--star-color), 49vw 87vh var(--star-color), 60vw 25vh var(--star-color), 47vw 16vh var(--star-color), 22vw 54vh var(--star-color), 36vw 30vh var(--star-color), 98vw 55vh var(--star-color), 90vw 71vh var(--star-color), 96vw 100vh var(--star-color), 83vw 9vh var(--star-color), 93vw 49vh var(--star-color), 78vw 26vh var(--star-color), 72vw 36vh var(--star-color), 93vw 92vh var(--star-color), 54vw 52vh var(--star-color), 35vw 8vh var(--star-color), 79vw 69vh var(--star-color), 70vw 26vh var(--star-color), 57vw 11vh var(--star-color), 10vw 27vh var(--star-color), 25vw 36vh var(--star-color), 34vw 5vh var(--star-color), 20vw 39vh var(--star-color), 73vw 39vh var(--star-color), 20vw 71vh var(--star-color), 36vw 75vh var(--star-color), 3vw 14vh var(--star-color), 44vw 64vh var(--star-color), 39vw 53vh var(--star-color), 97vw 86vh var(--star-color), 17vw 77vh var(--star-color), 17vw 75vh var(--star-color), 6vw 51vh var(--star-color), 14vw 45vh var(--star-color), 10vw 69vh var(--star-color), 63vw 35vh var(--star-color), 82vw 8vh var(--star-color), 39vw 7vh var(--star-color), 22vw 88vh var(--star-color), 51vw 51vh var(--star-color), 74vw 82vh var(--star-color), 8vw 98vh var(--star-color), 28vw 59vh var(--star-color), 62vw 95vh var(--star-color), 50vw 60vh var(--star-color), 20vw 50vh var(--star-color), 32vw 84vh var(--star-color);
+    animation: twinkle3 8s ease-in-out infinite, moveStars3 70s linear infinite;
+}
+
+@keyframes moveStars1 {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
+}
+
+@keyframes moveStars2 {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
+}
+
+@keyframes moveStars3 {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
+}
+
+@keyframes twinkle1 {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes twinkle2 {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes twinkle3 {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 0.2; }
 }
 
 .planet {
@@ -200,12 +254,12 @@ body.scroll-locked {
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    padding: 1.1rem 2.5rem;
+    padding: 1rem 2.5rem;
     border-radius: 100px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 90;
+    z-index: 100;
 }
 
 .logo {
@@ -217,22 +271,28 @@ body.scroll-locked {
     -webkit-text-fill-color: transparent;
 }
 
-.theme-switch {
+.nav-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
     background: transparent;
     border: none;
     color: var(--text-primary);
     cursor: pointer;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     width: 40px;
     height: 40px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.3s ease;
 }
 
-.theme-switch:hover {
-    background: rgba(255, 255, 255, 0.08);
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* ==========================================================================
@@ -317,16 +377,17 @@ body.scroll-locked {
     max-width: 850px;
     margin: 0 auto;
     padding: 0 1.5rem 8rem 1.5rem;
-    opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.8s cubic-bezier(0.215, 0.610, 0.355, 1), 
-                transform 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
 }
 
-/* Проявление блока при скролле */
-.main-content.visible {
+.reveal {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .projects-list {
