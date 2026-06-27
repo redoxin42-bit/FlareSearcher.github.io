@@ -1,17 +1,17 @@
 /* ==========================================================================
-   1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ И ТЕМЫ (Темная / Светлая)
+   1. GLOBAL VARIABLES & THEMES
    ========================================================================== */
 :root {
     --bg-gradient: linear-gradient(135deg, #03030a 0%, #08071a 50%, #020205 100%);
     --text-primary: #ffffff;
     --text-muted: rgba(255, 255, 255, 0.7);
     
-    /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
+    /* Liquidglass (Dark Mode) - Bluer, Deeper Blur, Inset Highlights */
+    --glass-bg: rgba(15, 20, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(35px);
     --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+                    inset 0 1px 2px rgba(255, 255, 255, 0.2);
     
     --accent-color: #6366f1;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
@@ -24,11 +24,11 @@
     --text-primary: #0f172a;
     --text-muted: rgba(15, 23, 42, 0.7);
     
-    /* Эффект Liquidglass (Light Mode) */
-    --glass-bg: rgba(255, 255, 255, 0.5);
-    --glass-border: rgba(15, 23, 42, 0.08);
+    /* Liquidglass (Light Mode) */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(15, 23, 42, 0.1);
     --glass-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.1), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+                    inset 0 1px 2px rgba(255, 255, 255, 0.8);
     
     --accent-color: #3b82f6;
     --planet-left: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb);
@@ -37,7 +37,7 @@
 }
 
 /* ==========================================================================
-   2.БАЗОВЫЕ СТИЛИ И СБРОС
+   2. BASE STYLES
    ========================================================================== */
 * {
     margin: 0;
@@ -62,7 +62,7 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   3. СТАРТОВАЯ ПАНЕЛЬ (Выбор языка)
+   3. LANGUAGE OVERLAY
    ========================================================================== */
 #lang-overlay {
     position: fixed;
@@ -81,13 +81,13 @@ body.scroll-locked {
 }
 
 .lang-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     padding: 3.5rem;
     border-radius: 28px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    box-shadow: var(--glass-shadow);
     text-align: center;
     max-width: 90%;
     width: 500px;
@@ -128,7 +128,54 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   4. КОСМИЧЕСКИЙ ФОН (Звезды и Планеты)
+   4. MODALS (Settings)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.modal.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 2.5rem;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 500px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   5. SPACE BACKGROUND
    ========================================================================== */
 .space-container {
     position: fixed;
@@ -138,19 +185,39 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
-    width: 2px;
-    height: 2px;
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
     background: transparent;
-    box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
-                34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
-                42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
 }
 
-@keyframes pulseStars {
-    0% { opacity: 0.3; }
-    100% { opacity: 0.9; }
+.stars1 {
+    width: 1px; height: 1px;
+    box-shadow: 10vw 20vh var(--star-color), 30vw 50vh var(--star-color), 70vw 80vh var(--star-color),
+                85vw 15vh var(--star-color), 40vw 40vh var(--star-color), 15vw 75vh var(--star-color),
+                55vw 25vh var(--star-color), 90vw 60vh var(--star-color), 25vw 10vh var(--star-color);
+    animation: twinkle 4s infinite alternate;
+}
+
+.stars2 {
+    width: 2px; height: 2px;
+    box-shadow: 20vw 30vh var(--star-color), 50vw 10vh var(--star-color), 80vw 40vh var(--star-color),
+                15vw 60vh var(--star-color), 45vw 85vh var(--star-color), 75vw 25vh var(--star-color),
+                95vw 70vh var(--star-color), 35vw 90vh var(--star-color), 65vw 55vh var(--star-color);
+    animation: twinkle 6s infinite alternate-reverse;
+}
+
+.stars3 {
+    width: 3px; height: 3px;
+    box-shadow: 5vw 45vh var(--star-color), 25vw 65vh var(--star-color), 45vw 15vh var(--star-color),
+                65vw 35vh var(--star-color), 85vw 55vh var(--star-color), 10vw 85vh var(--star-color),
+                35vw 25vh var(--star-color), 55vw 75vh var(--star-color), 75vw 95vh var(--star-color);
+    animation: twinkle 8s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: translateY(0); }
+    100% { opacity: 0.8; transform: translateY(-20px); }
 }
 
 .planet {
@@ -160,21 +227,17 @@ body.scroll-locked {
 }
 
 .planet-primary {
-    width: 450px;
-    height: 450px;
+    width: 450px; height: 450px;
     background: var(--planet-left);
-    bottom: -100px;
-    left: -150px;
+    bottom: -100px; left: -150px;
     opacity: 0.75;
     box-shadow: 0 0 80px rgba(59, 130, 246, 0.15);
 }
 
 .planet-secondary {
-    width: 280px;
-    height: 280px;
+    width: 280px; height: 280px;
     background: var(--planet-right);
-    top: 15%;
-    right: -80px;
+    top: 15%; right: -80px;
     opacity: 0.7;
     box-shadow: 0 0 60px rgba(99, 102, 241, 0.15);
     animation-duration: 16s;
@@ -186,7 +249,7 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   5. НАВИГАЦИОННАЯ ПАНЕЛЬ (Liquidglass)
+   6. NAVBAR
    ========================================================================== */
 .navbar {
     position: fixed;
@@ -200,12 +263,12 @@ body.scroll-locked {
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    padding: 1.1rem 2.5rem;
+    padding: 1rem 2.5rem;
     border-radius: 100px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 90;
+    z-index: 150;
 }
 
 .logo {
@@ -217,7 +280,12 @@ body.scroll-locked {
     -webkit-text-fill-color: transparent;
 }
 
-.theme-switch {
+.nav-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
     background: transparent;
     border: none;
     color: var(--text-primary);
@@ -229,14 +297,15 @@ body.scroll-locked {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.3s ease;
 }
 
-.theme-switch:hover {
-    background: rgba(255, 255, 255, 0.08);
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* ==========================================================================
-   6. ГЛАВНЫЙ ЭКРАН (Hero) И АНИМАЦИЯ СКРОЛЛА
+   7. HERO SECTION
    ========================================================================== */
 .hero {
     height: 100vh;
@@ -247,10 +316,6 @@ body.scroll-locked {
     text-align: center;
     padding: 0 1.5rem;
     position: relative;
-}
-
-.hero-content {
-    will-change: transform, opacity;
 }
 
 .beautiful-font {
@@ -267,7 +332,7 @@ body.scroll-locked {
     font-size: 1.4rem;
     font-weight: 300;
     color: var(--text-muted);
-    max-width: 600px;
+    max-width: 700px;
 }
 
 .scroll-indicator {
@@ -277,15 +342,11 @@ body.scroll-locked {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
     color: var(--text-muted);
 }
 
 .mouse-scroll-animation {
-    width: 26px;
-    height: 42px;
+    width: 26px; height: 42px;
     border: 2px solid var(--text-muted);
     border-radius: 20px;
     position: relative;
@@ -294,11 +355,9 @@ body.scroll-locked {
 .mouse-scroll-animation::before {
     content: '';
     position: absolute;
-    top: 8px;
-    left: 50%;
+    top: 8px; left: 50%;
     transform: translateX(-50%);
-    width: 4px;
-    height: 8px;
+    width: 4px; height: 8px;
     background: var(--text-primary);
     border-radius: 2px;
     animation: scrollWheel 2s infinite;
@@ -311,7 +370,7 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   7. СЕКЦИЯ ПРОЕКТОВ (Вертикальное расположение)
+   8. MAIN CONTENT & PROJECT CARDS
    ========================================================================== */
 .main-content {
     max-width: 850px;
@@ -319,11 +378,9 @@ body.scroll-locked {
     padding: 0 1.5rem 8rem 1.5rem;
     opacity: 0;
     transform: translateY(60px);
-    transition: opacity 0.8s cubic-bezier(0.215, 0.610, 0.355, 1), 
-                transform 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
+    transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-/* Проявление блока при скролле */
 .main-content.visible {
     opacity: 1;
     transform: translateY(0);
@@ -332,20 +389,17 @@ body.scroll-locked {
 .projects-list {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem; /* Четкий отступ: вторая панель всегда строго снизу */
+    gap: 4rem;
 }
 
-/* ==========================================================================
-   8. КАРТОЧКИ ПРОЕКТОВ (Liquidglass Дизайн)
-   ========================================================================== */
 .project-card {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    border-radius: 28px;
-    padding: 3rem;
+    border-radius: 32px;
+    padding: 3.5rem;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
@@ -353,51 +407,48 @@ body.scroll-locked {
     overflow: hidden;
 }
 
-/* Внутренний световой блик для объема стекла */
 .project-card::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);
     pointer-events: none;
 }
 
 .card-body h3 {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
     font-weight: 700;
     margin-bottom: 1.2rem;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
 }
 
 .card-icon-vpn { color: #6366f1; }
 .card-icon-find { color: #ec4899; }
 
 .card-body p {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     line-height: 1.7;
     color: var(--text-muted);
-    font-weight: 400;
 }
 
-/* Кнопки и ссылки */
 .card-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.2rem;
+    gap: 1.5rem;
 }
 
 .btn {
-    padding: 0.9rem 1.8rem;
-    border-radius: 14px;
+    padding: 1rem 2rem;
+    border-radius: 16px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 1rem;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    gap: 12px;
+    transition: all 0.3s ease;
 }
 
 .btn-git {
@@ -405,20 +456,10 @@ body.scroll-locked {
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.btn-git:hover {
-    background: #2a2f37;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-}
 
 .btn-tg {
     background: #229ED9;
     color: #ffffff;
-}
-.btn-tg:hover {
-    background: #2ca7e3;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(34, 158, 217, 0.3);
 }
 
 .btn-bot {
@@ -426,21 +467,19 @@ body.scroll-locked {
     color: var(--text-primary);
     border: 1px solid rgba(168, 85, 247, 0.4);
 }
-.btn-bot:hover {
-    background: #a855f7;
-    color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
 }
 
 /* ==========================================================================
-   9. АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   9. RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 768px) {
-    .beautiful-font { font-size: 3.2rem; }
-    .subtitle { font-size: 1.1rem; }
-    .project-card { padding: 2rem; gap: 2rem; }
-    .card-body h3 { font-size: 1.7rem; }
-    .navbar { padding: 1rem 1.5rem; }
+    .beautiful-font { font-size: 3.5rem; }
+    .subtitle { font-size: 1.2rem; }
+    .project-card { padding: 2.5rem; }
+    .card-body h3 { font-size: 2rem; }
     .btn { width: 100%; justify-content: center; }
-    }
+}
