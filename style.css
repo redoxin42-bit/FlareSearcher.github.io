@@ -7,11 +7,11 @@
     --text-muted: rgba(255, 255, 255, 0.7);
     
     /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
-    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    --glass-bg: rgba(15, 20, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(35px);
+    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                    inset 0 1px 1px rgba(255, 255, 255, 0.2);
     
     --accent-color: #6366f1;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
@@ -138,19 +138,48 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
-    width: 2px;
-    height: 2px;
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: transparent;
-    box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
-                34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
-                42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
 }
 
-@keyframes pulseStars {
-    0% { opacity: 0.3; }
-    100% { opacity: 0.9; }
+.stars1 {
+    width: 1px;
+    height: 1px;
+    box-shadow: 10vw 10vh var(--star-color), 20vw 30vh var(--star-color), 40vw 15vh var(--star-color),
+                60vw 45vh var(--star-color), 80vw 20vh var(--star-color), 90vw 80vh var(--star-color),
+                15vw 85vh var(--star-color), 35vw 65vh var(--star-color), 55vw 90vh var(--star-color),
+                75vw 70vh var(--star-color);
+    animation: twinkle 4s infinite ease-in-out;
+}
+
+.stars2 {
+    width: 2px;
+    height: 2px;
+    box-shadow: 5vw 25vh var(--star-color), 25vw 55vh var(--star-color), 45vw 35vh var(--star-color),
+                65vw 15vh var(--star-color), 85vw 45vh var(--star-color), 12vw 68vh var(--star-color),
+                32vw 88vh var(--star-color), 52vw 48vh var(--star-color), 72vw 28vh var(--star-color),
+                92vw 58vh var(--star-color);
+    animation: twinkle 6s infinite ease-in-out 1s;
+}
+
+.stars3 {
+    width: 3px;
+    height: 3px;
+    box-shadow: 15vw 5vh var(--star-color), 35vw 25vh var(--star-color), 55vw 55vh var(--star-color),
+                75vw 85vh var(--star-color), 95vw 15vh var(--star-color), 8vw 42vh var(--star-color),
+                28vw 12vh var(--star-color), 48vw 72vh var(--star-color), 68vw 92vh var(--star-color),
+                88vw 32vh var(--star-color);
+    animation: twinkle 8s infinite ease-in-out 2s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
 }
 
 .planet {
@@ -444,3 +473,116 @@ body.scroll-locked {
     .navbar { padding: 1rem 1.5rem; }
     .btn { width: 100%; justify-content: center; }
     }
+
+/* ==========================================================================
+   10. МОДАЛЬНОЕ ОКНО НАСТРОЕК (Liquidglass)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 32px;
+    padding: 3rem;
+    animation: modalReveal 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalReveal {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-info h4 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.setting-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.lang-select {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.lang-select option {
+    background: #0a0c20;
+    color: white;
+}
