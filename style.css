@@ -7,11 +7,11 @@
     --text-muted: rgba(255, 255, 255, 0.7);
     
     /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
+    --glass-bg: rgba(15, 20, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(35px);
     --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+                    inset 0 1px 1px rgba(255, 255, 255, 0.2);
     
     --accent-color: #6366f1;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
@@ -25,10 +25,10 @@
     --text-muted: rgba(15, 23, 42, 0.7);
     
     /* Эффект Liquidglass (Light Mode) */
-    --glass-bg: rgba(255, 255, 255, 0.5);
-    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(15, 23, 42, 0.12);
     --glass-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.1), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+                    inset 0 1px 1px rgba(255, 255, 255, 0.7);
     
     --accent-color: #3b82f6;
     --planet-left: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb);
@@ -75,9 +75,71 @@ body.scroll-locked {
     transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
 }
 
-#lang-overlay.hidden {
+#lang-overlay.hidden, .modal.hidden {
     opacity: 0;
     visibility: hidden;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+.modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 3rem;
+    border-radius: 28px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    color: var(--text-primary);
+}
+
+.modal-content h2 {
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+.settings-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.settings-option select {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    outline: none;
+}
+
+.close-btn {
+    padding: 0.8rem 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--accent-color);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+    transform: translateY(-2px);
 }
 
 .lang-panel {
@@ -138,18 +200,48 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
-    width: 2px;
-    height: 2px;
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background: transparent;
-    box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
-                34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
-                42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
 }
 
-@keyframes pulseStars {
+.stars1 {
+    width: 1px;
+    height: 1px;
+    box-shadow: 10vw 10vh var(--star-color), 20vw 80vh var(--star-color), 40vw 30vh var(--star-color), 60vw 90vh var(--star-color), 80vw 20vh var(--star-color), 95vw 55vh var(--star-color), 5vw 45vh var(--star-color), 25vw 65vh var(--star-color), 45vw 15vh var(--star-color), 65vw 75vh var(--star-color), 85vw 35vh var(--star-color), 15vw 25vh var(--star-color), 35vw 85vh var(--star-color), 55vw 45vh var(--star-color), 75vw 55vh var(--star-color);
+    animation: twinkle1 4s infinite alternate;
+}
+
+.stars2 {
+    width: 2px;
+    height: 2px;
+    box-shadow: 15vw 15vh var(--star-color), 35vw 75vh var(--star-color), 55vw 25vh var(--star-color), 75vw 85vh var(--star-color), 95vw 45vh var(--star-color), 5vw 65vh var(--star-color), 25vw 15vh var(--star-color), 45vw 85vh var(--star-color), 65vw 35vh var(--star-color), 85vw 95vh var(--star-color);
+    animation: twinkle2 6s infinite alternate;
+}
+
+.stars3 {
+    width: 3px;
+    height: 3px;
+    box-shadow: 20vw 30vh var(--star-color), 50vw 60vh var(--star-color), 80vw 10vh var(--star-color), 10vw 90vh var(--star-color), 40vw 40vh var(--star-color), 70vw 70vh var(--star-color);
+    animation: twinkle3 8s infinite alternate;
+}
+
+@keyframes twinkle1 {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.8; }
+}
+
+@keyframes twinkle2 {
     0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+@keyframes twinkle3 {
+    0% { opacity: 0.4; }
     100% { opacity: 0.9; }
 }
 
@@ -217,7 +309,12 @@ body.scroll-locked {
     -webkit-text-fill-color: transparent;
 }
 
-.theme-switch {
+.nav-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.nav-btn {
     background: transparent;
     border: none;
     color: var(--text-primary);
@@ -229,9 +326,10 @@ body.scroll-locked {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.3s ease;
 }
 
-.theme-switch:hover {
+.nav-btn:hover {
     background: rgba(255, 255, 255, 0.08);
 }
 
