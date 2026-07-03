@@ -6,34 +6,34 @@
     --text-primary: #ffffff;
     --text-muted: rgba(255, 255, 255, 0.7);
     
-    /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
-    --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    /* Эффект Liquidglass (Dark Mode) - БОЛЕЕ СИНИЙ И ГЛУБОКИЙ */
+    --glass-bg: rgba(15, 20, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(40px);
+    --glass-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.7),
+                    inset 0 1px 2px rgba(100, 150, 255, 0.2);
     
-    --accent-color: #6366f1;
+    --accent-color: #3b82f6;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
     --planet-right: radial-gradient(circle at 30% 30%, #6366f1, #2e1065, #000);
     --star-color: #ffffff;
 }
 
 .light-theme {
-    --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+    --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
     --text-primary: #0f172a;
     --text-muted: rgba(15, 23, 42, 0.7);
     
     /* Эффект Liquidglass (Light Mode) */
-    --glass-bg: rgba(255, 255, 255, 0.5);
-    --glass-border: rgba(15, 23, 42, 0.08);
-    --glass-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.1), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(15, 23, 42, 0.1);
+    --glass-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.15),
+                    inset 0 1px 2px rgba(255, 255, 255, 0.8);
     
-    --accent-color: #3b82f6;
-    --planet-left: radial-gradient(circle at 30% 30%, #93c5fd, #2563eb);
-    --planet-right: radial-gradient(circle at 30% 30%, #c7d2fe, #4f46e5);
-    --star-color: #4f46e5;
+    --accent-color: #2563eb;
+    --planet-left: radial-gradient(circle at 30% 30%, #93c5fd, #3b82f6);
+    --planet-right: radial-gradient(circle at 30% 30%, #c7d2fe, #6366f1);
+    --star-color: #3b82f6;
 }
 
 /* ==========================================================================
@@ -44,17 +44,18 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Montserrat', sans-serif;
-    transition: background 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
-                color 0.4s ease, 
-                border-color 0.4s ease, 
-                box-shadow 0.4s ease;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     background: var(--bg-gradient);
     color: var(--text-primary);
     overflow-x: hidden;
-    min-height: 180vh;
+    min-height: 200vh;
+    transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body.scroll-locked {
@@ -62,44 +63,50 @@ body.scroll-locked {
 }
 
 /* ==========================================================================
-   3. СТАРТОВАЯ ПАНЕЛЬ (Выбор языка)
+   3. СТАРТОВАЯ ПАНЕЛЬ (Выбор языка) И МОДАЛЬНЫЕ ОКНА
    ========================================================================== */
-#lang-overlay {
+#lang-overlay, .modal-overlay {
     position: fixed;
     inset: 0;
-    background: #020206;
+    background: rgba(2, 2, 8, 0.85);
+    backdrop-filter: blur(15px);
     z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#lang-overlay.hidden {
+#lang-overlay.hidden, .modal-overlay.hidden {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
-.lang-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+.lang-panel, .modal-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     padding: 3.5rem;
-    border-radius: 28px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    border-radius: 32px;
+    box-shadow: var(--glass-shadow);
     text-align: center;
     max-width: 90%;
     width: 500px;
+    position: relative;
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.lang-panel h2 {
-    margin-bottom: 2.5rem;
-    font-weight: 300;
-    font-size: 1.1rem;
-    letter-spacing: 2px;
-    color: #ffffff;
-    line-height: 1.6;
+.hidden .lang-panel, .hidden .modal-panel {
+    transform: scale(0.9);
+}
+
+.lang-panel h2, .modal-panel h2 {
+    margin-bottom: 2rem;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
 }
 
 .lang-buttons {
@@ -109,22 +116,39 @@ body.scroll-locked {
 }
 
 .lang-btn {
-    padding: 1rem 2.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem 2rem;
+    border: 1px solid var(--glass-border);
     background: rgba(255, 255, 255, 0.05);
-    color: #ffffff;
+    color: var(--text-primary);
     font-weight: 600;
     font-size: 1rem;
-    border-radius: 14px;
+    border-radius: 16px;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.3s ease;
 }
 
 .lang-btn:hover {
-    background: #ffffff;
-    color: #000000;
-    transform: translateY(-4px);
-    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.15);
+    background: var(--accent-color);
+    color: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.close-btn:hover {
+    opacity: 1;
 }
 
 /* ==========================================================================
@@ -138,51 +162,72 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
-    width: 2px;
-    height: 2px;
-    background: transparent;
-    box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
-                34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
-                42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
 }
 
-@keyframes pulseStars {
-    0% { opacity: 0.3; }
-    100% { opacity: 0.9; }
+.stars1 {
+    background: transparent;
+    box-shadow: 10vw 20vh var(--star-color), 30vw 50vh var(--star-color), 70vw 10vh var(--star-color), 90vw 80vh var(--star-color), 50vw 40vh var(--star-color), 20vw 90vh var(--star-color), 80vw 30vh var(--star-color), 40vw 70vh var(--star-color);
+    width: 1px;
+    height: 1px;
+    animation: twinkle 4s infinite alternate;
+}
+
+.stars2 {
+    background: transparent;
+    box-shadow: 15vw 25vh var(--star-color), 35vw 55vh var(--star-color), 75vw 15vh var(--star-color), 95vw 85vh var(--star-color), 55vw 45vh var(--star-color), 25vw 95vh var(--star-color), 85vw 35vh var(--star-color), 45vw 75vh var(--star-color);
+    width: 2px;
+    height: 2px;
+    animation: twinkle 6s infinite alternate-reverse;
+}
+
+.stars3 {
+    background: transparent;
+    box-shadow: 5vw 15vh var(--star-color), 25vw 45vh var(--star-color), 65vw 5vh var(--star-color), 85vw 75vh var(--star-color), 45vw 35vh var(--star-color), 15vw 85vh var(--star-color), 75vw 25vh var(--star-color), 35vw 65vh var(--star-color);
+    width: 3px;
+    height: 3px;
+    animation: twinkle 8s infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: translateY(0); }
+    100% { opacity: 0.8; transform: translateY(-10px); }
 }
 
 .planet {
     position: absolute;
     border-radius: 50%;
-    animation: floatPlanet 12s ease-in-out infinite alternate;
+    filter: blur(1px);
 }
 
 .planet-primary {
-    width: 450px;
-    height: 450px;
+    width: 500px;
+    height: 500px;
     background: var(--planet-left);
-    bottom: -100px;
+    bottom: -150px;
     left: -150px;
-    opacity: 0.75;
-    box-shadow: 0 0 80px rgba(59, 130, 246, 0.15);
+    opacity: 0.6;
+    animation: floatPlanet 20s ease-in-out infinite alternate;
 }
 
 .planet-secondary {
-    width: 280px;
-    height: 280px;
+    width: 300px;
+    height: 300px;
     background: var(--planet-right);
-    top: 15%;
-    right: -80px;
-    opacity: 0.7;
-    box-shadow: 0 0 60px rgba(99, 102, 241, 0.15);
-    animation-duration: 16s;
+    top: 10%;
+    right: -100px;
+    opacity: 0.5;
+    animation: floatPlanet 25s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes floatPlanet {
-    0% { transform: translateY(0) rotate(0deg); }
-    100% { transform: translateY(35px) rotate(6deg); }
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(40px, 40px) rotate(10deg); }
 }
 
 /* ==========================================================================
@@ -190,49 +235,56 @@ body.scroll-locked {
    ========================================================================== */
 .navbar {
     position: fixed;
-    top: 24px;
+    top: 30px;
     left: 50%;
     transform: translateX(-50%);
     width: 90%;
-    max-width: 1000px;
+    max-width: 1100px;
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    padding: 1.1rem 2.5rem;
+    padding: 1rem 3rem;
     border-radius: 100px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 90;
+    z-index: 500;
+    transition: all 0.4s ease;
 }
 
 .logo {
     font-weight: 900;
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     letter-spacing: 1.5px;
-    background: linear-gradient(45deg, var(--accent-color), #ec4899);
+    background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
-.theme-switch {
-    background: transparent;
-    border: none;
+.nav-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
     color: var(--text-primary);
     cursor: pointer;
     font-size: 1.2rem;
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: all 0.3s ease;
 }
 
-.theme-switch:hover {
-    background: rgba(255, 255, 255, 0.08);
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: rotate(15deg) scale(1.1);
 }
 
 /* ==========================================================================
@@ -245,7 +297,7 @@ body.scroll-locked {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 0 1.5rem;
+    padding: 0 2rem;
     position: relative;
 }
 
@@ -254,193 +306,184 @@ body.scroll-locked {
 }
 
 .beautiful-font {
-    font-size: 5rem;
+    font-size: 6rem;
     font-weight: 900;
     letter-spacing: -2px;
-    margin-bottom: 1rem;
-    background: linear-gradient(180deg, var(--text-primary) 0%, var(--text-muted) 100%);
+    margin-bottom: 1.5rem;
+    background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.6) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
 }
 
 .subtitle {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
     font-weight: 300;
     color: var(--text-muted);
-    max-width: 600px;
+    max-width: 800px;
+    line-height: 1.4;
 }
 
 .scroll-indicator {
     position: absolute;
-    bottom: 50px;
+    bottom: 60px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    gap: 15px;
     color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
 }
 
 .mouse-scroll-animation {
-    width: 26px;
-    height: 42px;
+    width: 30px;
+    height: 50px;
     border: 2px solid var(--text-muted);
     border-radius: 20px;
     position: relative;
 }
 
-.mouse-scroll-animation::before {
+.mouse-scroll-animation::after {
     content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--text-primary);
     position: absolute;
-    top: 8px;
+    top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    width: 4px;
-    height: 8px;
-    background: var(--text-primary);
-    border-radius: 2px;
-    animation: scrollWheel 2s infinite;
+    border-radius: 50%;
+    animation: scrollMove 2s infinite;
 }
 
-@keyframes scrollWheel {
-    0% { top: 8px; opacity: 1; }
-    50% { top: 18px; opacity: 0; }
-    100% { top: 8px; opacity: 1; }
+@keyframes scrollMove {
+    0% { top: 10px; opacity: 1; }
+    100% { top: 30px; opacity: 0; }
 }
 
 /* ==========================================================================
-   7. СЕКЦИЯ ПРОЕКТОВ (Вертикальное расположение)
+   7. СЕКЦИЯ ПРОЕКТОВ (Liquidglass Карточки)
    ========================================================================== */
 .main-content {
-    max-width: 850px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 0 1.5rem 8rem 1.5rem;
+    padding: 0 2rem 10rem 2rem;
     opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.8s cubic-bezier(0.215, 0.610, 0.355, 1), 
-                transform 0.8s cubic-bezier(0.215, 0.610, 0.355, 1);
+    transform: translateY(100px) scale(0.95);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Проявление блока при скролле */
 .main-content.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .projects-list {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem; /* Четкий отступ: вторая панель всегда строго снизу */
+    gap: 4rem;
 }
 
-/* ==========================================================================
-   8. КАРТОЧКИ ПРОЕКТОВ (Liquidglass Дизайн)
-   ========================================================================== */
 .project-card {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    border-radius: 28px;
-    padding: 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
+    border-radius: 32px;
+    padding: 4rem;
     position: relative;
     overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.4s ease,
+                opacity 0.6s ease;
 }
 
-/* Внутренний световой блик для объема стекла */
-.project-card::after {
+.card-hidden {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+}
+
+.card-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8);
+}
+
+.project-card::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
-    pointer-events: none;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: 0.5s;
+}
+
+.project-card:hover::before {
+    left: 100%;
 }
 
 .card-body h3 {
-    font-size: 2.2rem;
-    font-weight: 700;
-    margin-bottom: 1.2rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
 }
 
-.card-icon-vpn { color: #6366f1; }
-.card-icon-find { color: #ec4899; }
+.card-icon-vpn { color: #60a5fa; }
+.card-icon-find { color: #f472b6; }
 
 .card-body p {
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1.2rem;
+    line-height: 1.6;
     color: var(--text-muted);
-    font-weight: 400;
+    margin-bottom: 2.5rem;
 }
 
-/* Кнопки и ссылки */
 .card-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.2rem;
+    gap: 1.5rem;
 }
 
 .btn {
-    padding: 0.9rem 1.8rem;
-    border-radius: 14px;
+    padding: 1.1rem 2.2rem;
+    border-radius: 18px;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.btn-git {
-    background: #1e2228;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.btn-git:hover {
-    background: #2a2f37;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-}
+.btn-git { background: #1e293b; color: #fff; }
+.btn-tg { background: #0284c7; color: #fff; }
+.btn-bot { background: #7c3aed; color: #fff; }
 
-.btn-tg {
-    background: #229ED9;
-    color: #ffffff;
-}
-.btn-tg:hover {
-    background: #2ca7e3;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(34, 158, 217, 0.3);
-}
-
-.btn-bot {
-    background: rgba(168, 85, 247, 0.15);
-    color: var(--text-primary);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-}
-.btn-bot:hover {
-    background: #a855f7;
-    color: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+.btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    filter: brightness(1.2);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
 }
 
 /* ==========================================================================
-   9. АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ
+   8. АДАПТИВНОСТЬ
    ========================================================================== */
 @media (max-width: 768px) {
-    .beautiful-font { font-size: 3.2rem; }
-    .subtitle { font-size: 1.1rem; }
-    .project-card { padding: 2rem; gap: 2rem; }
-    .card-body h3 { font-size: 1.7rem; }
-    .navbar { padding: 1rem 1.5rem; }
+    .beautiful-font { font-size: 3.5rem; }
+    .subtitle { font-size: 1.2rem; }
+    .navbar { padding: 0.8rem 1.5rem; }
+    .project-card { padding: 2.5rem; }
+    .card-body h3 { font-size: 1.8rem; }
     .btn { width: 100%; justify-content: center; }
-    }
+}
