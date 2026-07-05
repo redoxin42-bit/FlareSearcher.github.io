@@ -7,11 +7,11 @@
     --text-muted: rgba(255, 255, 255, 0.7);
     
     /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
+    --glass-bg: rgba(15, 20, 60, 0.55);
     --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
+    --glass-blur: blur(40px);
     --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+                    inset 0 1px 1px rgba(100, 150, 255, 0.2);
     
     --accent-color: #6366f1;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
@@ -67,12 +67,14 @@ body.scroll-locked {
 #lang-overlay {
     position: fixed;
     inset: 0;
-    background: #020206;
+    background: radial-gradient(circle at center, rgba(15, 20, 60, 0.4) 0%, #020206 100%);
     z-index: 1000;
     display: flex;
     justify-content: center;
     align-items: center;
     transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
 #lang-overlay.hidden {
@@ -81,16 +83,30 @@ body.scroll-locked {
 }
 
 .lang-panel {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
     padding: 3.5rem;
     border-radius: 28px;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    box-shadow: var(--glass-shadow);
     text-align: center;
     max-width: 90%;
     width: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Specific Liquidglass highlight for panels */
+.lang-panel::before, .project-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(100, 150, 255, 0.05) 0%, transparent 70%);
+    pointer-events: none;
 }
 
 .lang-panel h2 {
@@ -138,19 +154,43 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 2px;
     height: 2px;
     background: transparent;
+}
+
+.stars1 {
     box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
                 34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
                 42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
+    animation: pulseStars 4s infinite alternate;
+}
+
+.stars2 {
+    width: 1.5px;
+    height: 1.5px;
+    box-shadow: 20vw 10vh var(--star-color), 40vw 30vh var(--star-color), 60vw 50vh var(--star-color),
+                80vw 70vh var(--star-color), 10vw 90vh var(--star-color), 30vw 50vh var(--star-color),
+                50vw 10vh var(--star-color), 70vw 30vh var(--star-color), 90vw 50vh var(--star-color);
+    animation: pulseStars 7s infinite alternate;
+}
+
+.stars3 {
+    width: 1px;
+    height: 1px;
+    box-shadow: 5vw 15vh var(--star-color), 25vw 35vh var(--star-color), 45vw 55vh var(--star-color),
+                65vw 75vh var(--star-color), 85vw 95vh var(--star-color), 15vw 25vh var(--star-color),
+                35vw 45vh var(--star-color), 55vw 65vh var(--star-color), 75vw 85vh var(--star-color);
+    animation: pulseStars 10s infinite alternate;
 }
 
 @keyframes pulseStars {
-    0% { opacity: 0.3; }
-    100% { opacity: 0.9; }
+    0% { opacity: 0.2; transform: scale(1); }
+    100% { opacity: 0.8; transform: scale(1.2); }
 }
 
 .planet {
@@ -188,6 +228,48 @@ body.scroll-locked {
 /* ==========================================================================
    5. НАВИГАЦИОННАЯ ПАНЕЛЬ (Liquidglass)
    ========================================================================== */
+.nav-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.settings-panel {
+    width: 400px;
+}
+
+.settings-content {
+    margin-top: 1rem;
+    text-align: left;
+    color: var(--text-muted);
+}
+
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
 .navbar {
     position: fixed;
     top: 24px;
