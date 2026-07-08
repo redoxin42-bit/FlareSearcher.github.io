@@ -7,11 +7,13 @@
     --text-muted: rgba(255, 255, 255, 0.7);
     
     /* Эффект Liquidglass (Dark Mode) с глубоким размытием и голубоватым оттенком */
-    --glass-bg: rgba(10, 12, 32, 0.5);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-blur: blur(25px);
+    --glass-bg: rgba(15, 20, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(40px);
     --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 
-                    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+                    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+                    inset 0 -1px 20px rgba(100, 150, 255, 0.3);
+    --bg-solid: #0f143c;
     
     --accent-color: #6366f1;
     --planet-left: radial-gradient(circle at 30% 30%, #3b82f6, #061f4d, #000);
@@ -138,25 +140,48 @@ body.scroll-locked {
     pointer-events: none;
 }
 
-.stars {
+.stars1, .stars2, .stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 2px;
     height: 2px;
     background: transparent;
+}
+
+.stars1 {
     box-shadow: 93vw 12vh var(--star-color), 15vw 45vh var(--star-color), 55vw 85vh var(--star-color), 
                 34vw 22vh var(--star-color), 75vw 63vh var(--star-color), 10vw 88vh var(--star-color), 
                 42vw 51vh var(--star-color), 88vw 31vh var(--star-color), 64vw 15vh var(--star-color);
-    animation: pulseStars 6s infinite alternate;
+    animation: twinkle1 4s infinite alternate;
 }
 
-@keyframes pulseStars {
-    0% { opacity: 0.3; }
-    100% { opacity: 0.9; }
+.stars2 {
+    width: 1.5px;
+    height: 1.5px;
+    box-shadow: 20vw 10vh var(--star-color), 40vw 30vh var(--star-color), 60vw 50vh var(--star-color),
+                80vw 70vh var(--star-color), 10vw 90vh var(--star-color), 30vw 5vh var(--star-color),
+                50vw 25vh var(--star-color), 70vw 45vh var(--star-color), 90vw 65vh var(--star-color);
+    animation: twinkle2 6s infinite alternate;
 }
+
+.stars3 {
+    width: 1px;
+    height: 1px;
+    box-shadow: 5vw 15vh var(--star-color), 25vw 35vh var(--star-color), 45vw 55vh var(--star-color),
+                65vw 75vh var(--star-color), 85vw 95vh var(--star-color), 15vw 5vh var(--star-color),
+                35vw 20vh var(--star-color), 55vw 40vh var(--star-color), 75vw 60vh var(--star-color);
+    animation: twinkle3 8s infinite alternate;
+}
+
+@keyframes twinkle1 { 0% { opacity: 0.3; } 100% { opacity: 1; } }
+@keyframes twinkle2 { 0% { opacity: 0.2; } 100% { opacity: 0.8; } }
+@keyframes twinkle3 { 0% { opacity: 0.1; } 100% { opacity: 0.6; } }
 
 .planet {
     position: absolute;
     border-radius: 50%;
-    animation: floatPlanet 12s ease-in-out infinite alternate;
+    will-change: transform;
 }
 
 .planet-primary {
@@ -167,6 +192,7 @@ body.scroll-locked {
     left: -150px;
     opacity: 0.75;
     box-shadow: 0 0 80px rgba(59, 130, 246, 0.15);
+    animation: floatPlanet1 18s ease-in-out infinite alternate;
 }
 
 .planet-secondary {
@@ -177,12 +203,17 @@ body.scroll-locked {
     right: -80px;
     opacity: 0.7;
     box-shadow: 0 0 60px rgba(99, 102, 241, 0.15);
-    animation-duration: 16s;
+    animation: floatPlanet2 25s ease-in-out infinite alternate;
 }
 
-@keyframes floatPlanet {
-    0% { transform: translateY(0) rotate(0deg); }
-    100% { transform: translateY(35px) rotate(6deg); }
+@keyframes floatPlanet1 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(30px, 50px) rotate(10deg); }
+}
+
+@keyframes floatPlanet2 {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-40px, -30px) rotate(-15deg); }
 }
 
 /* ==========================================================================
@@ -217,7 +248,12 @@ body.scroll-locked {
     -webkit-text-fill-color: transparent;
 }
 
-.theme-switch {
+.nav-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.nav-btn {
     background: transparent;
     border: none;
     color: var(--text-primary);
@@ -229,10 +265,98 @@ body.scroll-locked {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.3s ease;
 }
 
-.theme-switch:hover {
-    background: rgba(255, 255, 255, 0.08);
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   5.1. МОДАЛЬНОЕ ОКНО (Liquidglass Settings)
+   ========================================================================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content.liquidglass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.modal-header h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: var(--bg-solid);
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.lang-switch {
+    display: flex;
+    gap: 10px;
+}
+
+.lang-switch button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.lang-switch button:hover {
+    background: var(--accent-color);
+    color: white;
 }
 
 /* ==========================================================================
@@ -358,7 +482,7 @@ body.scroll-locked {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+    background: linear-gradient(135deg, rgba(100, 150, 255, 0.15) 0%, transparent 50%, rgba(100, 150, 255, 0.1) 100%);
     pointer-events: none;
 }
 
